@@ -54,10 +54,6 @@ jobs:
           python -m pip install --user --upgrade pip
           python -m pip install --user build
 
-      - name: Install hdf5 and netcdf (macOS)
-        if: runner.os == 'macOS'
-        run: brew install hdf5 netcdf
-
       - name: Check git status (not Windows)
         if: runner.os != 'Windows'
         run: |
@@ -92,16 +88,12 @@ jobs:
           name: python-package-distributions
           path: dist/
 
-      - name: Build macOS
-        if: runner.os == 'macOS'
-        run: python -m build
-
       - name: Build Windows
         if: runner.os == 'Windows'
         # put it here to avoid more filtering
         run: python -m build -o .
 
-      - name: Install the package on Linux or MacOS
+      - name: Install the package on Linux
         if: runner.os != 'Windows'
         run: python -m pip install --user dist/python_cmethods*.whl
 
