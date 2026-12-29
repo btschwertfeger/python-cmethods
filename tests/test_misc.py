@@ -25,6 +25,12 @@ from cmethods.distribution import (
     quantile_mapping,
 )
 from cmethods.scaling import delta_method, linear_scaling, variance_scaling
+from cmethods.utils import check_adjust_called
+
+
+def test_check_adjust_called_names_adjust() -> None:
+    with pytest.warns(UserWarning, match=re.escape("use `cmethods.adjust` instead!")):
+        check_adjust_called("quantile_mapping")
 
 
 def test_not_implemented_errors(
@@ -106,7 +112,7 @@ def test_adjust_failing_dqm(datasets: dict) -> None:
     with pytest.raises(
         ValueError,
         match=r"This function is not available for detrended quantile mapping. "
-        "Please use cmethods.CMethods.detrended_quantile_mapping",
+        "Please use cmethods.distribution.detrended_quantile_mapping",
     ):
         adjust(
             method="detrended_quantile_mapping",
