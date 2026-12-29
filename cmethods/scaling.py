@@ -93,7 +93,7 @@ def variance_scaling(
     **kwargs: Any,
 ) -> NPData:
     r"""
-    **Do not call this function directly, please use :func:`cmethods.CMethods.adjust`**
+    **Do not call this function directly, please use :func:`cmethods.adjust`**
 
     See https://python-cmethods.readthedocs.io/en/latest/methods.html#variance-scaling
     """

@@ -193,13 +193,13 @@ def adjust(
     if method == "detrended_quantile_mapping":  # ruff: ignore[magic-value-comparison]
         raise ValueError(
             "This function is not available for detrended quantile mapping."
-            " Please use cmethods.CMethods.detrended_quantile_mapping",
+            " Please use cmethods.distribution.detrended_quantile_mapping",
         )
 
     # No grouped correction | distribution-based technique
     # NOTE: This is disabled since using groups like "time.month" will lead
     #       to unrealistic monthly transitions. If such behavior is wanted,
-    #       mock this function or apply ``CMethods.__apply_ufunc` directly
+    #       mock this function or apply ``apply_ufunc`` directly
     #       on your data sets.
     if kwargs.get("group") is None:
         result = apply_ufunc(method, obs, simh, simp, **kwargs).to_dataset()

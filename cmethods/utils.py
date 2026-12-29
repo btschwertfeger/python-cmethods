@@ -35,7 +35,7 @@ if TYPE_CHECKING:
 
 class UnknownMethodError(Exception):
     """
-    Exception raised for errors if unknown method called in CMethods class.
+    Exception raised for errors if unknown method called in ``cmethods.adjust``.
     """
 
     def __init__(self: UnknownMethodError, method: str, available_methods: list):
@@ -50,7 +50,7 @@ def check_adjust_called(
 ) -> None:
     """
     Displays a user warning in case a correction function was not called via
-    `CMethods.adjust`.
+    `cmethods.adjust`.
 
     :param adjust_called: If the function was called via adjust
     :type adjust_called: Optional[bool]
@@ -59,7 +59,7 @@ def check_adjust_called(
     """
     if not adjust_called:
         warnings.warn(
-            message=f"Do not call {function_name} directly, use `CMethods.adjust` instead!",
+            message=f"Do not call {function_name} directly, use `cmethods.adjust` instead!",
             category=UserWarning,
             stacklevel=1,
         )
@@ -118,7 +118,7 @@ def ensure_dividable(
 ) -> np.ndarray:
     """
     Ensures that the arrays can be divided. The numerator will be multiplied by
-    the maximum scaling factor of the CMethods class if division by zero.
+    the maximum scaling factor if division by zero.
 
     :param numerator: Numerator to use
     :type numerator: np.ndarray

@@ -450,7 +450,7 @@ distributional biases between modeled and observed time-series climate data. Its
 interval-independent behavior ensures that the whole time series is taken into
 account to redistribute its values, based on the distributions of the modeled
 and observed/reference data of the control period. In contrast to the regular
-Quantile Mapping (:func:`cmethods.CMethods.quantile_mapping`) the Quantile Delta
+Quantile Mapping (:func:`cmethods.distribution.quantile_mapping`) the Quantile Delta
 Mapping also takes the change between the modeled data of the control and
 scenario period into account.
 
