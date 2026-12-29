@@ -48,6 +48,9 @@ def is_3d_rmse_better(result, obsp, simp) -> bool:
     return (rmse_values_new_ds < rmse_values_old_ds).all()
 
 
+SEED: int = 0
+
+
 @lru_cache(maxsize=None)
 def get_datasets(kind: str) -> tuple[xr.Dataset, xr.Dataset, xr.Dataset, xr.Dataset]:
     historical_time = xr.cftime_range(
@@ -63,12 +66,13 @@ def get_datasets(kind: str) -> tuple[xr.Dataset, xr.Dataset, xr.Dataset, xr.Data
         calendar="noleap",
     )
     latitudes = np.arange(23, 27, 1)
+    rng = np.random.default_rng(SEED)
 
     def get_hist_temp_for_lat(lat: int) -> list[float]:
         """Returns a fake interval time series by latitude value"""
         return 273.15 - (
             lat * np.cos(2 * np.pi * historical_time.dayofyear / 365)
-            + 2 * np.random.random_sample((historical_time.size,))
+            + 2 * rng.random(historical_time.size)
             + 273.15
             + 0.1 * (historical_time - historical_time[0]).days / 365
         )
@@ -78,7 +82,7 @@ def get_datasets(kind: str) -> tuple[xr.Dataset, xr.Dataset, xr.Dataset, xr.Data
         pr = (
             np.cos(2 * np.pi * historical_time.dayofyear / 365)
             * np.cos(2 * np.pi * historical_time.dayofyear / 365)
-            * np.random.random_sample((historical_time.size,))
+            * rng.random(historical_time.size)
         )
 
         pr *= 0.0004 / pr.max()  # scaling
@@ -86,7 +90,7 @@ def get_datasets(kind: str) -> tuple[xr.Dataset, xr.Dataset, xr.Dataset, xr.Data
         days_without_rain_per_year = 239
 
         c = days_without_rain_per_year * years  # avoid rain every day
-        pr.ravel()[np.random.choice(pr.size, c, replace=False)] = 0
+        pr.ravel()[rng.choice(pr.size, c, replace=False)] = 0
         return pr
 
     def get_dataset(data, time, kind: str) -> xr.Dataset:
@@ -118,7 +122,7 @@ def get_datasets(kind: str) -> tuple[xr.Dataset, xr.Dataset, xr.Dataset, xr.Data
     else:  # precipitation
         some_data = [get_fake_hist_precipitation_data() for _ in latitudes]
         data = np.array(
-            [some_data, np.array(some_data) + np.random.rand(), np.array(some_data)],
+            [some_data, np.array(some_data) + rng.random(), np.array(some_data)],
         )
         obsh = get_dataset(data, historical_time, kind=kind)
         obsp = get_dataset(data * 1.02, historical_time, kind=kind)

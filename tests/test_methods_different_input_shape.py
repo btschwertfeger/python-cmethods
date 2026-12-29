@@ -21,8 +21,6 @@ from cmethods.types import XRData_t
 
 from .helper import is_1d_rmse_better
 
-pytestmark = [pytest.mark.flaky]
-
 N_QUANTILES: int = 100
 
 
