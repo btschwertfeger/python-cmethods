@@ -1,4 +1,4 @@
-# CLAUDE.md
+# AGENTS.md
 
 This file provides guidance to AI agents when working with code in this repository.
 
@@ -100,3 +100,5 @@ Dask/Zarr compatibility tests. Test files are grouped by concern:
   files under `cmethods/` need the GPL header block used by existing files.
 - American English spelling throughout.
 - The project is GPL-3.0-or-later; supports Python 3.11+.
+- Runtime dependencies are numpy, xarray, netCDF4, click and cloup. scipy is not
+  one of them, so the math helpers in `cmethods/utils.py` are numpy-only.
