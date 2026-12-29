@@ -27,6 +27,18 @@ from cmethods.distribution import (
 from cmethods.scaling import delta_method, linear_scaling, variance_scaling
 from cmethods.utils import check_adjust_called
 
+from .helper import get_datasets
+
+
+@pytest.mark.parametrize("kind", ["+", "*"])
+def test_get_datasets_is_deterministic(kind: str) -> None:
+    first = get_datasets(kind)
+    get_datasets.cache_clear()
+    second = get_datasets(kind)
+
+    for dataset_1, dataset_2 in zip(first, second, strict=True):
+        xr.testing.assert_identical(dataset_1, dataset_2)
+
 
 def test_check_adjust_called_names_adjust() -> None:
     with pytest.warns(UserWarning, match=re.escape("use `cmethods.adjust` instead!")):
