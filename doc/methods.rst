@@ -473,6 +473,12 @@ following the additive and multiplicative variant are shown.
 
         \varepsilon(i) = F_{sim,p}\left[X_{sim,p}(i)\right], \hspace{1em} \varepsilon(i)\in\{0,1\}
 
+    :math:`F_{sim,p}` is the empirical cumulative distribution function of
+    :math:`X_{sim,p}` itself. Hence :math:`\varepsilon(i)` is the rank of
+    :math:`X_{sim,p}(i)` among all values of the time series, also for values
+    beyond the range of the historical data. Tied values share the mid value of
+    the steps they span and missing values are ignored.
+
     **(1.2)** The bias corrected value at time step :math:`i` is now determined
     by inserting the quantile value into the inverse cumulative distribution
     function of the reference data of the control period. This results in a bias

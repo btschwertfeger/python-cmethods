@@ -206,6 +206,33 @@ def get_cdf(
     return cdf / cdf[-1]
 
 
+def get_ecdf_values(x: np.ndarray) -> np.ndarray:
+    r"""
+    Returns :math:`F[x_i]` for every element of ``x`` where :math:`F` is the
+    empirical CDF of ``x`` itself. Ties get the mid value of the steps they
+    span and NaN stays NaN.
+
+    :param x: Vector to get :math:`F[x_i]` from
+    :type x: np.ndarray
+    :return: The value of the empirical CDF of ``x`` at each element of ``x``
+    :rtype: np.ndarray
+
+    .. code-block:: python
+        :linenos:
+        :caption: Compute the empirical CDF values
+
+        >>> from cmethods.utils import get_ecdf_values
+
+        >>> print(get_ecdf_values([3, 1, 2, 2]))
+        [0.875 0.125 0.5   0.5  ]
+    """
+    x = np.asarray(x, dtype=float)
+    finite = np.sort(x[~np.isnan(x)])
+    result = (np.searchsorted(finite, x, side="left") + np.searchsorted(finite, x, side="right")) / (2 * finite.size)
+    result[np.isnan(x)] = np.nan
+    return result
+
+
 def get_inverse_of_cdf(
     base_cdf: Union[list, np.ndarray],
     insert_cdf: Union[list, np.ndarray],
@@ -264,6 +291,7 @@ __all__ = [
     "ensure_xr_dataarray",
     "get_adjusted_scaling_factor",
     "get_cdf",
+    "get_ecdf_values",
     "get_inverse_of_cdf",
     "get_pdf",
     "nan_or_equal",

@@ -34,4 +34,5 @@ Some additional methods
 
 .. automethod:: cmethods.utils.get_pdf
 .. automethod:: cmethods.utils.get_cdf
+.. automethod:: cmethods.utils.get_ecdf_values
 .. automethod:: cmethods.utils.get_inverse_of_cdf
