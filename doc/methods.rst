@@ -369,12 +369,12 @@ Detrended Quantile Mapping
 
 The Detrended Quantile Mapping bias correction technique can be used to minimize
 distributional biases between modeled and observed time-series climate data like
-the regular Quantile Mapping. Detrending means, that the values of
-:math:`X_{sim,p}` are shifted by the mean of :math:`X_{sim,p}` before the
-regular Quantile Mapping is applied. The shift is performed on a monthly basis.
-After the Quantile Mapping was applied, the mean is shifted back. Since it does
-not make sense to take the whole mean to rescale the data, the month-dependent
-long-term mean is used.
+the regular Quantile Mapping. Detrending means, that the monthly mean of
+:math:`X_{sim,p}` is aligned to the monthly mean of :math:`X_{sim,h}` before the
+regular Quantile Mapping is applied (by a shift in the additive and by a scaling
+in the multiplicative variant). After the Quantile Mapping was applied, the
+alignment is reversed. Since it does not make sense to take the whole mean to
+rescale the data, the month-dependent long-term mean is used.
 
 This method must be applied on a 1-dimensional data set i.e., there is only one
 time-series passed for each of ``obs``, ``simh``, and ``simp``. This method
@@ -390,15 +390,15 @@ equations of Alex J. Cannon and Stephen R. Sobie and Trevor Q. Murdock (2015)
 Preserve Changes in Quantiles and Extremes?"*
 (https://doi.org/10.1175/JCLI-D-14-00754.1).
 
-The following equations qre based on Alex J. Cannon (2015) but extended the
-shift of :math:`X_{sim,p}(i)`:
+The multiplicative equation is Eq. (2) of Alex J. Cannon (2015). The paper
+describes the additive variant in words (trend removal and reimposition are
+performed additively), the additive equation is that variant written out:
 
 **Additive**:
 
     .. math::
 
-        X_{sim,p}^{*DT}(i) & = X_{sim,p}(i) - \mu_m(X_{sim,p}(i)) \\[1pt]
-        X_{sim,p}^{*DQM}(i) & = F_{obs,h}^{-1}\left\{F_{sim,h}\left[X_{sim,p}^{*DT}(i)\right]\right\}
+        X^{*DQM}_{sim,p}(i) = F^{-1}_{obs,h}\Bigl\{F_{sim,h}\left[X_{sim,p}(i) - \mu_m(X_{sim,p}(i)) + \mu_m(X_{sim,h}(i))\right]\Bigr\} + \mu_m(X_{sim,p}(i)) - \mu_m(X_{sim,h}(i))
 
 where:
 
