@@ -29,6 +29,7 @@ from cmethods.utils import (
     ensure_dividable,
     ensure_xr_dataarray,
     get_adjusted_scaling_factor,
+    get_ecdf_values,
     get_pdf,
     nan_or_equal,
 )
@@ -92,6 +93,18 @@ def test_nan_or_equal() -> None:
 
 def test_get_pdf() -> None:
     assert (get_pdf(np.arange(10), [0, 5, 11]) == np.array((5, 5))).all()
+
+
+@pytest.mark.parametrize(
+    ("x", "expected"),
+    [
+        ([3, 1, 2, 2], [0.875, 0.125, 0.5, 0.5]),
+        ([2, np.nan, 1], [0.75, np.nan, 0.25]),
+    ],
+)
+def test_get_ecdf_values(x: list, expected: list) -> None:
+    """Check the mid rank, with ties sharing their mean and NaN left out of N."""
+    np.testing.assert_array_equal(get_ecdf_values(x), expected)
 
 
 def test_get_adjusted_scaling_factor() -> None:

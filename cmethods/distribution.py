@@ -245,7 +245,7 @@ def quantile_delta_mapping(
         cdf_obs = get_cdf(obs, xbins)
         cdf_simh = get_cdf(simh, xbins)
 
-        # calculate exact CDF values of $F_{sim,p}[T_{sim,p}(t)]$
+        # mid ranks of $F_{sim,p}[T_{sim,p}(t)]$
         epsilon = get_ecdf_values(simp)  # Eq. 1.1
         QDM1 = get_inverse_of_cdf(cdf_obs, epsilon, xbins)  # Eq. 1.2
         delta = simp - get_inverse_of_cdf(cdf_simh, epsilon, xbins)  # Eq. 1.3

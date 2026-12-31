@@ -208,18 +208,20 @@ def get_cdf(
 
 def get_ecdf_values(x: np.ndarray) -> np.ndarray:
     r"""
-    Returns :math:`F[x_i]` for every element of ``x`` where :math:`F` is the
-    empirical CDF of ``x`` itself. Ties get the mid value of the steps they
-    span and NaN stays NaN.
+    Returns the mid rank :math:`(r_i - 1/2) / N` of every element of ``x``, with
+    :math:`r_i` being the rank of :math:`x_i` among the :math:`N` non-NaN values.
+    Tied values get their mean rank and NaN stays NaN. In contrast to
+    :math:`r_i / N`, this never reaches 1, where the inverse CDFs would return
+    the top bin edge and leave the largest value uncorrected.
 
-    :param x: Vector to get :math:`F[x_i]` from
+    :param x: Vector to rank
     :type x: np.ndarray
-    :return: The value of the empirical CDF of ``x`` at each element of ``x``
+    :return: The mid rank of each element of ``x``
     :rtype: np.ndarray
 
     .. code-block:: python
         :linenos:
-        :caption: Compute the empirical CDF values
+        :caption: Compute the mid ranks
 
         >>> from cmethods.utils import get_ecdf_values
 
