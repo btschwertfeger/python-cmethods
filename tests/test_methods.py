@@ -20,7 +20,7 @@ import pytest
 import xarray as xr
 
 from cmethods import adjust
-from cmethods.distribution import detrended_quantile_mapping
+from cmethods.distribution import detrended_quantile_mapping, quantile_delta_mapping
 from cmethods.types import NPData_t, XRData_t
 
 from .helper import SEED, is_1d_rmse_better, is_3d_rmse_better
@@ -263,6 +263,40 @@ def test_3d_distribution_different_time_span(
 
     assert isinstance(result, XRData_t)
     assert is_3d_rmse_better(result=result[kind], obsp=obsp, simp=simp)
+
+
+@pytest.mark.filterwarnings("ignore:Do not call quantile_delta_mapping directly")
+@pytest.mark.parametrize(
+    ("kind", "apply", "bias", "change"),
+    [
+        ("+", operator.add, lambda s: 2 * s - 5, 30.0),
+        ("*", operator.mul, lambda s: s**2 / 10, 3.0),
+    ],
+)
+def test_quantile_delta_mapping_corrects_values_outside_historical_range(
+    kind: str,
+    apply: Callable,
+    bias: Callable,
+    change: float,
+) -> None:
+    """
+    The observations are the historical simulation with a bias that depends on
+    the value. The projected simulation is the reordered historical simulation
+    with a constant change, reaching above everything observed or simulated in
+    the past. Each result must be the observation of the same rank with that
+    change applied, and a missing value must stay missing.
+    """
+    simh = np.linspace(10.0, 20.0, 1000)
+    obs = bias(simh)
+    hist = np.roll(simh, 300)  # not sorted
+    simp = apply(hist, change)
+    assert simp.max() > max(obs.max(), simh.max())
+    expected = apply(bias(hist), change)
+    simp[3] = expected[3] = np.nan
+
+    result = quantile_delta_mapping(obs=obs, simh=simh, simp=simp, n_quantiles=1000, kind=kind)
+
+    np.testing.assert_allclose(result, expected, rtol=0.02)
 
 
 def test_1d_detrended_quantile_mapping_add(datasets: dict) -> None:

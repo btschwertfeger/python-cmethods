@@ -29,6 +29,7 @@ from cmethods.utils import (
     ensure_dividable,
     ensure_xr_dataarray,
     get_adjusted_scaling_factor,
+    get_ecdf_values,
     get_pdf,
     nan_or_equal,
 )
@@ -62,7 +63,7 @@ def test_quantile_mapping_all_nan() -> None:
 def test_quantile_delta_mapping_single_nan() -> None:
     obs, simh, simp = list(np.arange(10)), list(np.arange(10)), list(np.arange(10))
     obs[0] = np.nan
-    expected = np.array([0.0, 1.8, 2.7, 3.6, 4.5, 5.4, 6.3, 7.2, 8.1, 9.0])
+    expected = np.array([0.36, 1.765, 2.675, 3.585, 4.495, 5.405, 6.315, 7.225, 8.135, 9.045])
 
     res = quantile_delta_mapping(obs=obs, simh=simh, simp=simp, n_quantiles=5)
     assert np.allclose(res, expected)
@@ -92,6 +93,18 @@ def test_nan_or_equal() -> None:
 
 def test_get_pdf() -> None:
     assert (get_pdf(np.arange(10), [0, 5, 11]) == np.array((5, 5))).all()
+
+
+@pytest.mark.parametrize(
+    ("x", "expected"),
+    [
+        ([3, 1, 2, 2], [0.875, 0.125, 0.5, 0.5]),
+        ([2, np.nan, 1], [0.75, np.nan, 0.25]),
+    ],
+)
+def test_get_ecdf_values(x: list, expected: list) -> None:
+    """Check the mid rank, with ties sharing their mean and NaN left out of N."""
+    np.testing.assert_array_equal(get_ecdf_values(x), expected)
 
 
 def test_get_adjusted_scaling_factor() -> None:

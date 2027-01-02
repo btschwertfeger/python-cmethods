@@ -471,7 +471,21 @@ following the additive and multiplicative variant are shown.
 
     .. math::
 
-        \varepsilon(i) = F_{sim,p}\left[X_{sim,p}(i)\right], \hspace{1em} \varepsilon(i)\in\{0,1\}
+        \varepsilon(i) = F_{sim,p}\left[X_{sim,p}(i)\right], \hspace{1em} \varepsilon(i)\in[0,1]
+
+    :math:`F_{sim,p}` assigns each value of :math:`X_{sim,p}` its mid rank within
+    that series
+
+    .. math::
+
+        \varepsilon(i) = \frac{r(i) - 1/2}{N}
+
+    where :math:`r(i)` is the rank of :math:`X_{sim,p}(i)` among the :math:`N`
+    non-missing values of the time series, also for values beyond the range of
+    the historical data. Tied values get their mean rank and missing values stay
+    missing. In contrast to :math:`r(i) / N`, the mid rank never reaches 1, where
+    both inverse CDFs would return the top bin edge and leave the largest value
+    uncorrected.
 
     **(1.2)** The bias corrected value at time step :math:`i` is now determined
     by inserting the quantile value into the inverse cumulative distribution
